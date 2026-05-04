@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel auth-panel">
+  <h1>Create Account</h1>
+  <form action="{{ url_for('signup') }}" method="post" class="auth-form">
+    <label>
+      Full name
+      <input type="text" name="name" placeholder="Your name" required />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" placeholder="name@example.com" required />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" placeholder="Password" required />
+    </label>
+    <label>
+      Confirm password
+      <input type="password" name="confirm_password" placeholder="Confirm password" required />
+    </label>
+    <button type="submit" class="button primary">Sign Up</button>
+  </form>
+  <p class="microcopy">
+    Already have an account? <a href="{{ url_for('login') }}">Login instead</a>.
+  </p>
+</section>
+{% endblock %}

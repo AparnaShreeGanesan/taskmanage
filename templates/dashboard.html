@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel dashboard-panel">
+  <div class="dashboard-intro">
+    <div>
+      <h1>Your Tasks</h1>
+      <p>Track and manage your tasks from a secure personal dashboard.</p>
+    </div>
+    <div class="clock-card">
+      <span class="clock-label">Local time</span>
+      <strong id="clock">--:--:--</strong>
+    </div>
+  </div>
+  <form class="task-form" action="{{ url_for('add_task') }}" method="post">
+    <label>
+      Task title
+      <input type="text" name="title" placeholder="New task" required />
+    </label>
+    <label>
+      Description
+      <textarea name="description" rows="3" placeholder="Optional details"></textarea>
+    </label>
+    <div class="grid-columns">
+      <label>
+        Due date
+        <input type="date" name="due_date" />
+      </label>
+      <label>
+        Due time
+        <input type="time" name="due_time" />
+      </label>
+    </div>
+    <button type="submit" class="button primary">Add Task</button>
+  </form>
+
+  {% if tasks %}
+  <div class="task-grid">
+    {% for task in tasks %}
+    <article class="task-card{% if task['completed'] %} completed{% endif %}">
+      <div class="task-header">
+        <h2>{{ task['title'] }}</h2>
+        <span class="status">{{ 'Done' if task['completed'] else 'Open' }}</span>
+      </div>
+      {% if task['description'] %}
+      <p>{{ task['description'] }}</p>
+      {% endif %}
+      <div class="task-meta">
+        <span>Created: {{ task['created_at'][:10] }}</span>
+        <span>Due: {{ task['due_date']|replace('T', ' ') if task['due_date'] else 'No deadline' }}</span>
+      </div>
+      <div class="task-actions">
+        {% if not task['completed'] %}
+        <form action="{{ url_for('complete_task', task_id=task['id']) }}" method="post">
+          <button type="submit" class="button secondary">Complete</button>
+        </form>
+        {% endif %}
+        <form action="{{ url_for('delete_task', task_id=task['id']) }}" method="post" onsubmit="return confirmDelete()">
+          <button type="submit" class="button danger">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>No tasks yet. Add your first task using the form above.</p>
+  </div>
+  {% endif %}
+</section>
+
+<script>
+  const tasks = {{ tasks|tojson }};
+</script>
+{% endblock %}

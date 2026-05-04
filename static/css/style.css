@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.topbar {
+  background: #1f2937;
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+}
+
+.container {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button.primary {
+  background: #2563eb;
+  color: white;
+}
+
+.button.secondary {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.button.danger {
+  background: #ef4444;
+  color: white;
+}
+
+.button.ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.flash-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.flash {
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+
+.flash-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.flash-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.panel {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+}
+
+.auth-panel {
+  max-width: 480px;
+  margin: 3rem auto;
+}
+
+.auth-form,
+.task-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.auth-form label,
+.task-form label {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  background: #f8fafc;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.microcopy {
+  margin-top: 1rem;
+  color: #475569;
+}
+
+.dashboard-panel {
+  display: grid;
+  gap: 2rem;
+}
+
+.dashboard-intro {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.dashboard-intro {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+.clock-card {
+  background: #f8fafc;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
+  text-align: center;
+  min-width: 160px;
+}
+
+.clock-label {
+  display: block;
+  color: #64748b;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+}
+
+#clock {
+  font-size: 1.45rem;
+  letter-spacing: 0.05em;
+}
+
+.grid-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.dashboard-intro h1 {
+  margin: 0;
+}
+
+.task-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.task-card {
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.task-card.completed {
+  background: #f0fdf4;
+}
+
+.task-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.status {
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: #e2e8f0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  color: #475569;
+  text-align: center;
+  padding: 2rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: 18px;
+}
+
+@media (min-width: 860px) {
+  .dashboard-intro {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    flex-direction: column;
+  }
+}
